@@ -13,6 +13,7 @@
 | Brick Storm | [brick-storm/index.html](brick-storm/index.html) | [Play Brick Storm](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/brick-storm/) |
 | Orbital Assault | [orbital-assault/index.html](orbital-assault/index.html) | [Play Orbital Assault](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/orbital-assault/) |
 | Frozen Depths | [frozen-depths/index.html](frozen-depths/index.html) | [Play Frozen Depths](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/frozen-depths/) |
+| Pulse Breaker | [pulse-breaker/index.html](pulse-breaker/index.html) | [Play Pulse Breaker](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/pulse-breaker/) |
 
 ## Play Night Shift
 
@@ -120,6 +121,22 @@ Open `iron-defense/index.html` in a modern browser, or use the GitHub Pages link
 | P / Esc | Pause or resume |
 | M | Toggle sound |
 | R | Restart expedition |
+
+## Pulse Breaker
+
+**BAD WOLF // PULSE BREAKER** is a rhythm-based bullet-hell survival game inspired by geometric music games. Survive three original electronic tracks: Cold Signal (112 BPM), Overdrive (136 BPM) and System Collapse (156 BPM). Dodge timed laser walls, rotating beams, expanding rings with openings, projectile patterns and circular blasts. Dashed telegraphs announce upcoming attacks; a short invulnerable dash lets you escape danger. Original music is synthesized locally with Web Audio, and the gameplay uses the audio clock when sound is available. Includes ranks S–C, per-track records, volume control, reduced visual effects, touch controls, pause and fullscreen mode.
+
+Open `pulse-breaker/index.html` with `engine.js` in the same directory, or use the GitHub Pages link above. No installation, external libraries or audio downloads are required. The game contains rhythmic visual effects; use Reduced effects if sensitive to motion or flashing.
+
+| Control | Action |
+| --- | --- |
+| WASD / arrow keys | Move |
+| Mouse / touch drag | Move |
+| Space | Dash |
+| Enter | Play, resume or retry |
+| P / Esc | Pause or resume |
+| M | Toggle sound |
+| R | Pause, then return to track selection |
 
 ## License
 
