@@ -14,6 +14,7 @@
 | Orbital Assault | [orbital-assault/index.html](orbital-assault/index.html) | [Play Orbital Assault](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/orbital-assault/) |
 | Frozen Depths | [frozen-depths/index.html](frozen-depths/index.html) | [Play Frozen Depths](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/frozen-depths/) |
 | Pulse Breaker | [pulse-breaker/index.html](pulse-breaker/index.html) | [Play Pulse Breaker](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/pulse-breaker/) |
+| Block Fusion | [block-fusion/index.html](block-fusion/index.html) | [Play Block Fusion](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/block-fusion/) |
 
 ## Play Night Shift
 
@@ -137,6 +138,25 @@ Open `pulse-breaker/index.html` with `engine.js` in the same directory, or use t
 | P / Esc | Pause or resume |
 | M | Toggle sound |
 | R | Pause, then return to track selection |
+
+## Block Fusion
+
+**BAD WOLF // BLOCK FUSION** is a classic falling-block puzzle game with a 10×20 visible board, seven-bag randomizer, SRS rotation kicks, ghost piece, five-piece preview, Hold, soft and hard drops, lock delay, T-Spins, combo scoring, back-to-back bonuses and perfect clears. Play Marathon (150 lines), Sprint 40 (clear 40 lines against the clock), or Endless. High scores and fastest completed sprint are saved locally. Includes touch controls, synthesized sound effects, pause and fullscreen mode.
+
+Open `block-fusion/index.html` with `engine.js` in the same directory, or use the GitHub Pages link above. No dependencies or installation required.
+
+| Control | Action |
+| --- | --- |
+| Left / Right or A / D | Move |
+| Down / S | Soft drop |
+| Up / X | Rotate clockwise |
+| Z | Rotate counterclockwise |
+| Space | Hard drop |
+| C / Shift | Hold |
+| Enter | Start, resume or play again |
+| P / Esc | Pause or resume |
+| M | Toggle sound |
+| R | Restart |
 
 ## License
 
