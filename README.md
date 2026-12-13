@@ -10,6 +10,7 @@
 | Sky Siege | [sky-siege/index.html](sky-siege/index.html) | [Play Sky Siege](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/sky-siege/) |
 | Iron Defense | [iron-defense/index.html](iron-defense/index.html) | [Play Iron Defense](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/iron-defense/) |
 | Neon Racer | [neon-racer/index.html](neon-racer/index.html) | [Play Neon Racer](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/neon-racer/) |
+| Brick Storm | [brick-storm/index.html](brick-storm/index.html) | [Play Brick Storm](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/brick-storm/) |
 
 ## Play Night Shift
 
@@ -75,6 +76,19 @@ Open `iron-defense/index.html` in a modern browser, or use the GitHub Pages link
 | P / Esc | Pause or resume |
 | M | Toggle sound |
 | R | Pause, then return to track selection |
+
+## Brick Storm
+
+**BAD WOLF // BRICK STORM** is a neon brick-breaker inspired by classic Arkanoid games. Clear eight increasingly challenging sectors with three levels of brick armor, four starting lives, combo scoring and six collectible power-ups: Wide, Multiball, Laser, Shield, Slow and Extra Life. Timed bonuses show remaining duration. Includes mouse, keyboard and touch controls, synthesized sound effects, pause, fullscreen mode and a locally saved high score. Open `brick-storm/index.html` in a modern browser or use the GitHub Pages link above.
+
+| Control | Action |
+| --- | --- |
+| Mouse / touch | Move paddle; click/tap to launch |
+| A / D or Left / Right | Move paddle |
+| Space / Enter | Launch ball, resume or advance to next sector |
+| P / Esc | Pause or resume |
+| M | Toggle sound |
+| R | Restart campaign |
 
 ## License
 
