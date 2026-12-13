@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | Night Shift | [index.html](index.html) | [Play Night Shift](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/) |
 | Sky Siege | [sky-siege/index.html](sky-siege/index.html) | [Play Sky Siege](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/sky-siege/) |
+| Iron Defense | [iron-defense/index.html](iron-defense/index.html) | [Play Iron Defense](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/iron-defense/) |
 
 ## Play Night Shift
 
@@ -41,6 +42,24 @@ Weapons fire automatically. Survive increasingly difficult waves, collect energy
 | M | Toggle sound |
 
 GitHub Pages links work after Pages has been enabled for `main` and the repository root.
+
+## Iron Defense
+
+**BAD WOLF // IRON DEFENSE** is a tactical tower defense game with 12 waves, four tower classes (Pulse, Mortar, Cryo and Railgun), three upgrade levels, armored enemies and Titan bosses. Deploy towers on the 18 tactical pads, earn credits for eliminations, upgrade or sell towers, and protect the core. The game has adjustable 1×/2×/3× speed, pause, touch controls, synthesized sound effects, fullscreen mode and a locally saved personal best.
+
+Open `iron-defense/index.html` in a modern browser, or use the GitHub Pages link above. No installation or external libraries are required.
+
+| Control | Action |
+| --- | --- |
+| Mouse / touch | Select tower and deployment pad |
+| 1–4 | Select tower class |
+| Arrow keys (focused battlefield) / Enter | Select pad / deploy |
+| Space | Start wave / resume (outside buttons) |
+| E / X | Upgrade / sell selected tower |
+| S | Cycle game speed |
+| P / Esc | Pause or resume |
+| M | Toggle sound |
+| R | Restart campaign |
 
 ## License
 
