@@ -12,6 +12,7 @@
 | Neon Racer | [neon-racer/index.html](neon-racer/index.html) | [Play Neon Racer](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/neon-racer/) |
 | Brick Storm | [brick-storm/index.html](brick-storm/index.html) | [Play Brick Storm](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/brick-storm/) |
 | Orbital Assault | [orbital-assault/index.html](orbital-assault/index.html) | [Play Orbital Assault](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/orbital-assault/) |
+| Frozen Depths | [frozen-depths/index.html](frozen-depths/index.html) | [Play Frozen Depths](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/frozen-depths/) |
 
 ## Play Night Shift
 
@@ -105,6 +106,20 @@ Open `iron-defense/index.html` in a modern browser, or use the GitHub Pages link
 | P / Esc | Pause or resume |
 | M | Toggle sound |
 | R | Restart campaign |
+
+## Frozen Depths
+
+**BAD WOLF // FROZEN DEPTHS** is a side-scrolling ice-cavern platformer with seven handcrafted levels, double jumping, ground and air dashes, patrolling frost creatures, optional secret crystals and checkpoint recovery. Reach the relay at the end of each cavern to advance. Collect crystals and defeat creatures to earn points; falls and enemy hits cost 75 points and restore the most recent checkpoint. Includes unlimited checkpoint retries, keyboard and touch controls, synthesized sound effects, fullscreen mode, pause and a locally saved high score. Open `frozen-depths/index.html` in a modern browser or use the GitHub Pages link above.
+
+| Control | Action |
+| --- | --- |
+| A / D or Left / Right | Move |
+| Space / W / Up | Jump or double jump |
+| Shift / X | Dash |
+| Enter | Start, resume or advance to next cavern |
+| P / Esc | Pause or resume |
+| M | Toggle sound |
+| R | Restart expedition |
 
 ## License
 
