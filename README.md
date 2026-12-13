@@ -9,6 +9,7 @@
 | Night Shift | [index.html](index.html) | [Play Night Shift](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/) |
 | Sky Siege | [sky-siege/index.html](sky-siege/index.html) | [Play Sky Siege](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/sky-siege/) |
 | Iron Defense | [iron-defense/index.html](iron-defense/index.html) | [Play Iron Defense](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/iron-defense/) |
+| Neon Racer | [neon-racer/index.html](neon-racer/index.html) | [Play Neon Racer](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/neon-racer/) |
 
 ## Play Night Shift
 
@@ -60,6 +61,20 @@ Open `iron-defense/index.html` in a modern browser, or use the GitHub Pages link
 | P / Esc | Pause or resume |
 | M | Toggle sound |
 | R | Restart campaign |
+
+## Neon Racer
+
+**BAD WOLF // NEON RACER** is a pseudo-3D arcade racing game. Race against the clock on three circuits: Midnight City (4.2 km), Redline Canyon (4.9 km) and Frost Circuit (5.6 km). Dodge traffic, use rechargeable nitro, manage vehicle damage and set personal time records for each circuit. Includes touch controls, synthesized engine and event sounds, pause and fullscreen mode. Open `neon-racer/index.html` in a modern browser or use the GitHub Pages link above.
+
+| Control | Action |
+| --- | --- |
+| W / Up | Accelerate |
+| S / Down | Brake |
+| A / D or Left / Right | Steer |
+| Space | Nitro |
+| P / Esc | Pause or resume |
+| M | Toggle sound |
+| R | Pause, then return to track selection |
 
 ## License
 
