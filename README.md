@@ -11,6 +11,7 @@
 | Iron Defense | [iron-defense/index.html](iron-defense/index.html) | [Play Iron Defense](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/iron-defense/) |
 | Neon Racer | [neon-racer/index.html](neon-racer/index.html) | [Play Neon Racer](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/neon-racer/) |
 | Brick Storm | [brick-storm/index.html](brick-storm/index.html) | [Play Brick Storm](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/brick-storm/) |
+| Orbital Assault | [orbital-assault/index.html](orbital-assault/index.html) | [Play Orbital Assault](https://badwolf-vitalii.github.io/BadWolfArcadeSurvival/orbital-assault/) |
 
 ## Play Night Shift
 
@@ -86,6 +87,21 @@ Open `iron-defense/index.html` in a modern browser, or use the GitHub Pages link
 | Mouse / touch | Move paddle; click/tap to launch |
 | A / D or Left / Right | Move paddle |
 | Space / Enter | Launch ball, resume or advance to next sector |
+| P / Esc | Pause or resume |
+| M | Toggle sound |
+| R | Restart campaign |
+
+## Orbital Assault
+
+**BAD WOLF // ORBITAL ASSAULT** is a vertical space shooter featuring nine waves, three capital-ship bosses, automatic fire, five upgrade types and collectible repair, shield and Nova energy capsules. Choose one upgrade from three options after each completed non-final wave. Nova bombs clear hostile projectiles and damage every active enemy. Includes combo scoring, locally saved high score, keyboard and drag controls, synthesized sound effects, pause and fullscreen mode. Open `orbital-assault/index.html` in a modern browser or use the GitHub Pages link above.
+
+| Control | Action |
+| --- | --- |
+| WASD / arrow keys | Move ship |
+| Mouse / touch drag | Move ship |
+| Space | Nova bomb |
+| Enter | Start wave or resume |
+| 1–3 | Select upgrade |
 | P / Esc | Pause or resume |
 | M | Toggle sound |
 | R | Restart campaign |
