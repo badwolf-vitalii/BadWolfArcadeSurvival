@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10172b"><title>BAD WOLF // ORBITAL ASSAULT</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,Segoe UI,system-ui,sans-serif;--bg:#090e1b;--panel:#141e31;--line:#31435d;--ink:#edf5ff;--muted:#9cacc6;--cyan:#69f1e1;--pink:#ff8cbe}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 42% 0,#263558,transparent 58%),var(--bg);color:var(--ink);padding:16px}button,a{font:inherit}button{cursor:pointer;color:inherit;background:#213048;border:1px solid #40536d;border-radius:8px;padding:9px 13px}button:hover:not(:disabled){background:#2c4660;border-color:#789bad}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}.shell{max-width:1280px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.brand{display:flex;align-items:center;gap:13px}.emblem{display:grid;place-items:center;width:53px;height:53px;border:1px solid #52738a;border-radius:13px;background:linear-gradient(145deg,#30485b,#192537);box-shadow:0 6px 24px #0005}.emblem svg{width:37px;height:37px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.23em;color:var(--cyan)}h1{font-size:clamp(23px,3vw,34px);line-height:1.04;letter-spacing:.06em;margin:4px 0 0;font-weight:850}h1 span{color:var(--pink)}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions a,.actions button{font-size:12px;padding:9px 11px}.actions a{border:1px solid #40536d;border-radius:8px}
+.hud{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:10px}.metric{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:9px 12px;min-width:0}.metric small{font-size:10px;display:block;font-weight:750;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.metric strong{display:block;font-size:clamp(18px,2.4vw,27px);line-height:1.25;font-variant-numeric:tabular-nums;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric:first-child strong{color:var(--cyan)}.metric:nth-child(5) strong{color:var(--pink)}.meter{height:5px;border-radius:6px;background:#304258;overflow:hidden;margin-top:8px}.meter b{height:100%;width:0;display:block;background:var(--cyan);transition:width .12s}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:12px;align-items:start}.game{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel);box-shadow:0 14px 50px #0006}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}.status{font-size:10px;letter-spacing:.14em;color:var(--cyan);font-weight:800;display:flex;align-items:center;gap:7px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}.gamebar small{font-size:11px;color:var(--muted)}.field{position:relative;line-height:0;background:#101522}canvas{display:block;width:100%;height:auto;aspect-ratio:800/630;touch-action:none;outline-offset:-3px!important}.boss{position:absolute;top:10px;left:25%;width:50%;padding:5px 10px 8px;background:#11182de0;border:1px solid #b75d88;border-radius:6px;text-align:center;line-height:1.3}.boss strong{font-size:10px;letter-spacing:.14em;color:#ffb1d3}.boss .meter{height:4px;margin-top:4px}.boss .meter b{background:#ff789f}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;line-height:1.45;text-align:center;background:#0b1524e8;backdrop-filter:blur(4px);overflow:auto;padding:16px}.overlay-card{width:min(490px,100%);padding:12px 0}.overlay h2{font-size:clamp(22px,4vw,43px);letter-spacing:.045em;font-weight:900;margin:6px 0 4px;line-height:1;color:#f2faff;text-shadow:0 0 35px #62f4ef35}.overlay p{font-size:13px;color:#c3d0e0;margin:9px auto 16px}.upgrade-list{display:grid;gap:8px}.upgrade{display:flex;align-items:center;gap:12px;text-align:left;background:#1a293e;border-left:3px solid var(--u);padding:11px 12px}.upgrade:hover{border-color:var(--u)!important}.upgrade-symbol{color:var(--u);font-size:23px;font-weight:900;width:30px;text-align:center}.upgrade span:nth-child(2){flex:1;display:grid;gap:4px}.upgrade strong{font-size:14px}.upgrade small{font-size:11px;color:var(--muted)}.primary{color:#092929;background:var(--cyan);border-color:transparent;font-weight:850}.primary:hover:not(:disabled){color:#092929;background:#a0fff9;border-color:transparent}.nova{color:#ffb4db;border-color:#8f507d}.bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 13px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}.bottom strong{color:var(--ink);font-variant-numeric:tabular-nums}.bottom button{font-size:12px}
+.side{display:grid;gap:10px}.panel{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:11px}.section-label{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.panel h2{font-size:18px;margin:6px 0 2px}.panel p{font-size:12px;color:var(--muted);margin:5px 0 10px;line-height:1.5}.stats{display:grid;gap:9px;margin-top:12px}.stat{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted)}.stat strong{font-weight:650;color:var(--ink)}.item{display:flex;align-items:center;gap:10px;margin-top:10px}.item i{font-style:normal;color:var(--c);border:1px solid var(--c);border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-weight:850;flex-shrink:0}.item div{display:grid;gap:3px}.item strong{font-size:12px}.item small{font-size:11px;color:var(--muted)}.kbd{display:flex;gap:7px 17px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);padding:12px 2px}kbd{font:600 10px system-ui;border:1px solid #3a485e;background:#1a2535;border-radius:4px;padding:2px 5px;color:#d4e0ea}.footer{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);flex-wrap:wrap;margin-top:5px}
+@media(min-width:850px){.field{max-width:min(100%,calc((100vh - 220px)*800/630));margin:auto;min-width:420px}.game{min-height:0}}
+@media(max-width:850px){body{padding:10px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.hud{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.metric{padding:7px 9px}.metric strong{font-size:21px}.actions a,.actions button{padding:7px 8px}}
+@media(max-width:530px){body{padding:7px}.brand{gap:8px}.emblem{width:43px;height:43px}.emblem svg{width:31px;height:31px}.metric small{font-size:9px}.metric strong{font-size:18px}.side{grid-template-columns:1fr}.panel{padding:10px}.gamebar{padding:8px}.bottom{padding:8px}.kbd{font-size:10px}.overlay{padding:7px}.overlay-card{padding:4px}.overlay p{font-size:11px;margin:5px auto 8px}.upgrade-list{gap:4px}.upgrade{padding:5px;gap:6px}.upgrade strong{font-size:11px}.upgrade small{font-size:10px}.upgrade-symbol{font-size:17px;width:22px}}
+</style></head>
+<body><main class="shell"><header class="top"><div class="brand"><div class="emblem"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 7l13 7 6-5 6 5 13-7-3 22-16 13L8 29Z" stroke="#69f1e1" stroke-width="2" fill="#222e43"/><path d="M10 18l12 6-5 9-6-6m27-9-12 6 5 9 6-6M20 35h8" stroke="#d4f1f6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 15l4 4 4-4" stroke="#ff8cbe" stroke-width="2"/></svg></div><div><div class="eyebrow">BAD WOLF ARCADE / 006</div><h1>ORBITAL <span>//</span> ASSAULT</h1></div></div><nav class="actions" aria-label="Game options"><a href="../">Night Shift</a><a href="../sky-siege/">Sky Siege</a><a href="../iron-defense/">Iron Defense</a><a href="../neon-racer/">Neon Racer</a><a href="../brick-storm/">Brick Storm</a><button id="sound" type="button">Sound on</button><button id="fullscreen" type="button">Fullscreen</button><button id="restart" type="button">Restart</button></nav></header>
+<section class="hud" aria-label="Game statistics"><div class="metric"><small>Score</small><strong id="score">0</strong></div><div class="metric"><small>Personal best</small><strong id="best">0</strong></div><div class="metric"><small>Hull</small><strong id="hull">100%</strong><div class="meter"><b id="hullbar"></b></div></div><div class="metric"><small>Wave</small><strong id="wave">00 / 9</strong></div><div class="metric"><small>Nova bombs</small><strong id="bombs">3 / 5</strong></div><div class="metric"><small>Shields</small><strong id="shields">1 / 3</strong></div></section>
+<div class="layout"><section class="game" aria-label="Playing field"><header class="gamebar"><span class="status" id="status">READY FOR LAUNCH</span><small>Eliminations <strong id="kills">0</strong> · Combo <strong id="combo">×1</strong></small></header><div class="field"><canvas id="field" width="800" height="630" tabindex="0" aria-label="Space combat. WASD or arrows move, or drag with mouse or touch. Weapons fire automatically. Space uses a Nova bomb."></canvas><div class="boss" id="bossBox" hidden><strong id="bossName"></strong><div class="meter"><b id="bossbar"></b></div></div><div class="overlay" id="overlay" hidden><div class="overlay-card"><div class="eyebrow">BAD WOLF // COMMAND</div><h2 id="overlayTitle">SELECT UPGRADE</h2><p id="overlayText"></p><div class="upgrade-list" id="upgradeCards" hidden></div><button class="primary" id="overlayAction" type="button">Resume</button></div></div></div>
+<div class="bottom"><div class="actions"><button id="start" class="primary" type="button">▶ Start wave 1</button><button id="nova" class="nova" type="button" disabled>◎ Nova bomb</button><button id="pause" type="button">Pause</button></div><span>Move to evade. Your cannons fire automatically.</span></div></section>
+<aside class="side"><section class="panel"><div class="section-label">Mission intelligence</div><h2 id="mission">First contact</h2><p>Destroy the fleet and survive all nine assaults.</p><div class="meter"><b id="progress"></b></div></section><section class="panel"><div class="section-label">Weapon systems</div><div class="stats"><div class="stat">Volley <strong id="gun">1 projectile</strong></div><div class="stat">Power <strong id="damage">+0% damage</strong></div><div class="stat">Rate <strong id="rate">4.9 volleys/s</strong></div></div></section><section class="panel"><div class="section-label">Salvage &amp; abilities</div><div class="item" style="--c:#86f2a9"><i>+</i><div><strong>Repair capsule</strong><small>Restores 18 hull.</small></div></div><div class="item" style="--c:#9ebdff"><i>S</i><div><strong>Shield charge</strong><small>Absorbs one impact.</small></div></div><div class="item" style="--c:#ff9bdf"><i>N</i><div><strong>Nova energy</strong><small>Replenishes one bomb.</small></div></div><p>Nova clears hostile projectiles and damages the entire enemy fleet. Install an upgrade after each wave.</p></section></aside></div>
+<div class="kbd"><span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span><span><kbd>Mouse</kbd> / <kbd>Touch</kbd> Drag ship</span><span><kbd>Space</kbd> Nova</span><span><kbd>Enter</kbd> Start / resume</span><span><kbd>1</kbd>–<kbd>3</kbd> Upgrade</span><span><kbd>P</kbd> / <kbd>Esc</kbd> Pause</span><span><kbd>M</kbd> Sound</span><span><kbd>R</kbd> Restart</span></div><footer class="footer"><span>ORBITAL ASSAULT / v1.0 · Standalone HTML5 arcade</span><a href="https://github.com/badwolf-vitalii/BadWolfArcadeSurvival">View source on GitHub</a></footer>
+</main><script>
+function createAssault(seed=604){
+ const W=800,H=630,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ let rng=seed>>>0;
+ const rand=()=>((rng=(Math.imul(rng,1664525)+1013904223)>>>0)/4294967296);
+ const waves=[
+  {name:"First contact",groups:[["scout",12,.52],["fighter",6,.65]]},
+  {name:"Red swarm",groups:[["scout",10,.34],["fighter",12,.48],["heavy",3,.8]]},
+  {name:"Sentinel",groups:[["fighter",8,.45],["boss",1,1.3],["scout",7,.52]]},
+  {name:"Meteor rain",groups:[["heavy",8,.66],["scout",16,.31],["fighter",8,.46]]},
+  {name:"Iron fleet",groups:[["fighter",14,.32],["heavy",12,.55],["scout",12,.34]]},
+  {name:"Destroyer",groups:[["heavy",6,.63],["boss",1,1.5],["fighter",12,.42]]},
+  {name:"Ghost corridor",groups:[["scout",24,.26],["fighter",14,.37],["heavy",10,.47]]},
+  {name:"Last blockade",groups:[["heavy",18,.4],["fighter",18,.32],["scout",14,.24]]},
+  {name:"The Leviathan",groups:[["fighter",12,.35],["boss",1,1.5],["heavy",12,.55],["scout",12,.3]]}
+ ];
+ const types={scout:{hp:30,r:14,speed:94,reward:65,color:"#6af4c9",fire:2.6},fighter:{hp:57,r:19,speed:68,reward:100,color:"#ffac77",fire:1.75},heavy:{hp:130,r:25,speed:47,reward:175,color:"#b9a2ff",fire:1.65},boss:{hp:440,r:55,speed:38,reward:1700,color:"#ff638d",fire:.82}};
+ const upgrades=[
+ {key:"power",name:"Overcharged core",desc:"+28% base weapon damage",color:"#ffbf76",symbol:"▲"},
+ {key:"spread",name:"Wing cannons",desc:"More projectiles, up to 5 per volley",color:"#60ebdf",symbol:"✦"},
+ {key:"cycle",name:"Rapid ignition",desc:"Faster firing rate",color:"#a6baff",symbol:"»"},
+ {key:"repair",name:"Nano repair",desc:"Restore 45 hull and gain a shield charge",color:"#81e9ae",symbol:"+"},
+ {key:"bomb",name:"Nova reserve",desc:"+2 Nova bombs, up to 5",color:"#f799df",symbol:"◎"}
+ ];
+ const s={phase:"ready",paused:false,wave:0,clock:0,score:0,kills:0,escaped:0,queue:[],enemies:[],bullets:[],hostile:[],drops:[],events:[],nextId:1,spawned:0,total:0,choices:[],player:{x:W/2,y:H-72,hull:100,shield:1,bombs:3,power:0,spread:0,cycle:0,inv:0,fire:0},combo:0,maxCombo:0};
+ function emit(type,data={}){s.events.push({type,...data});if(s.events.length>1600)s.events.shift()}
+ function start(){if(s.phase!=="ready"||s.paused||s.wave>=waves.length)return false;
+  s.wave++;s.phase="play";s.spawned=0;s.queue=[];s.bullets=[];s.hostile=[];s.drops=[];s.enemies=[];s.player.fire=0;
+  let at=.65;for(const [kind,count,interval] of waves[s.wave-1].groups){for(let i=0;i<count;i++){s.queue.push({kind,at:s.clock+at,lane:i});at+=interval}at+=.5}
+  s.total=s.queue.length;emit("wave",{wave:s.wave});return true}
+ function pause(){if(!["ready","play"].includes(s.phase))return false;s.paused=!s.paused;return s.paused}
+ function spawn(q){const a=types[q.kind],boss=q.kind==="boss",scale=1+(s.wave-1)*.13;
+  const x=boss?W/2:65+((q.lane*137+s.wave*53+rand()*48)%(W-130)),hp=Math.round(a.hp*scale*(boss?1+s.wave*.12:1));
+  s.enemies.push({id:s.nextId++,kind:q.kind,x,y:-a.r-10,baseX:x,hp,maxHp:hp,age:0,fire:.7+rand()*1.5,r:a.r,phase:rand()*Math.PI*2});s.spawned++;if(boss)emit("boss")}
+ function hurt(amount){const p=s.player;if(p.inv>0||s.phase!=="play")return false;
+  if(p.shield>0){p.shield--;p.inv=1.05;emit("shield");return true}
+  p.hull=Math.max(0,p.hull-amount);p.inv=1.15;s.combo=0;emit("hurt",{amount});if(p.hull===0){s.phase="lost";emit("lost")}return true}
+ function kill(e){if(e.dead)return;e.dead=true;s.kills++;s.combo++;s.maxCombo=Math.max(s.maxCombo,s.combo);
+  s.score+=types[e.kind].reward+Math.min(s.combo-1,15)*8;emit("kill",{x:e.x,y:e.y,color:types[e.kind].color,boss:e.kind==="boss"});
+  if(e.kind==="boss"){s.player.bombs=Math.min(5,s.player.bombs+1);s.player.hull=Math.min(100,s.player.hull+12);s.hostile=[];emit("bossDown")}
+  else if(rand()<.18){const k=rand(),kind=k<.48?"repair":k<.75?"shield":"energy";s.drops.push({x:e.x,y:e.y,kind,age:0})}}
+ function damage(e,amount){if(e.dead)return;e.hp-=amount;if(e.hp<=0)kill(e)}
+ function bomb(){const p=s.player;if(s.phase!=="play"||s.paused||p.bombs<=0)return false;p.bombs--;s.hostile=[];p.inv=Math.max(p.inv,.8);for(const e of s.enemies)damage(e,100+s.wave*16);emit("bomb");return true}
+ function collect(d){const p=s.player;if(d.kind==="repair")p.hull=Math.min(100,p.hull+18);else if(d.kind==="shield")p.shield=Math.min(3,p.shield+1);else{p.bombs=Math.min(5,p.bombs+1);s.score+=100}emit("drop",{kind:d.kind})}
+ function selectUpgrade(key){if(s.phase!=="upgrade"||!s.choices.includes(key))return false;const p=s.player;
+  if(key==="power")p.power++;else if(key==="spread")p.spread++;else if(key==="cycle")p.cycle++;else if(key==="repair"){p.hull=Math.min(100,p.hull+45);p.shield=Math.min(3,p.shield+1)}else if(key==="bomb")p.bombs=Math.min(5,p.bombs+2);
+  s.choices=[];s.phase="ready";emit("upgrade",{key});return true}
+ function pickUpgrades(){const p=s.player,offered=["power",...(p.spread<2?["spread"]:[]),...(p.cycle<4?["cycle"]:[]),"repair","bomb"];const guaranteed=p.hull<65?"repair":p.bombs<2?"bomb":"power",others=offered.filter(x=>x!==guaranteed);for(let i=others.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[others[i],others[j]]=[others[j],others[i]]}return [guaranteed,...others.slice(0,2)]}
+ function shot(e){const a=types[e.kind],p=s.player,angle=Math.atan2(p.x-e.x,p.y-e.y),v=130+s.wave*7+(e.kind==="boss"?18:0);
+  const pattern=e.kind==="boss"?(s.wave===9?[-.55,-.28,0,.28,.55]:[-.34,0,.34]):e.kind==="heavy"?[-.14,.14]:[0];
+  for(const off of pattern){const theta=angle+off;s.hostile.push({x:e.x+Math.sin(theta)*a.r*.65,y:e.y+Math.cos(theta)*a.r*.65,vx:Math.sin(theta)*v,vy:Math.cos(theta)*v,r:e.kind==="boss"?6:4,damage:e.kind==="boss"?20:e.kind==="heavy"?14:11,color:a.color})}
+ }
+ function tick(dt,input={}){if(s.paused||!["ready","play"].includes(s.phase))return;dt=clamp(Number(dt)||0,0,.05);if(!dt)return;
+  const p=s.player;s.clock+=dt;p.inv=Math.max(0,p.inv-dt);
+  let dx=Number.isFinite(input.targetX)?input.targetX-p.x:clamp(Number(input.dx)||0,-1,1)*450*dt;
+  let dy=Number.isFinite(input.targetY)?input.targetY-p.y:clamp(Number(input.dy)||0,-1,1)*450*dt;
+  const dist=Math.hypot(dx,dy),max=450*dt;if(dist>max){dx*=max/dist;dy*=max/dist}
+  p.x=clamp(p.x+dx,25,W-25);p.y=clamp(p.y+dy,75,H-36);
+  if(s.phase==="ready")return;
+  if(input.bomb)bomb();
+  while(s.queue.length&&s.queue[0].at<=s.clock)spawn(s.queue.shift());
+  p.fire-=dt;while(p.fire<=0){p.fire+=Math.max(.085,.205*Math.pow(.84,p.cycle));const n=1+2*p.spread;for(let i=0;i<n;i++){const a=(i-(n-1)/2)*.12;s.bullets.push({x:p.x+(i-(n-1)/2)*9,y:p.y-20,vx:Math.sin(a)*640,vy:-Math.cos(a)*640,damage:16*(1+.28*p.power)*(n===1?1:.8),r:3.5})}emit("fire")}
+  for(const e of s.enemies){if(e.dead)continue;const a=types[e.kind];e.age+=dt;
+   if(e.kind==="boss"){e.y=Math.min(119,e.y+a.speed*dt);e.x=W/2+Math.sin(e.age*.62+e.phase)*(W*.31)}
+   else {e.y+=a.speed*(1+s.wave*.022)*dt;e.x=clamp(e.baseX+Math.sin(e.age*(e.kind==="scout"?2.3:1.45)+e.phase)*(e.kind==="scout"?47:29),e.r+4,W-e.r-4)}
+   e.fire-=dt;if(e.fire<=0&&e.y>18&&e.y<H-100){e.fire=a.fire*(.85+rand()*.28)/(1+(s.wave-1)*.04);shot(e)}
+   if(e.kind!=="boss"&&e.y>H+e.r){e.dead=true;s.escaped++;s.combo=0;hurt(e.kind==="heavy"?8:4);emit("escape");continue}
+   if(Math.hypot(e.x-p.x,e.y-p.y)<e.r+13&&hurt(e.kind==="boss"?28:18)){if(e.kind!=="boss"){e.dead=true;emit("collision",{x:e.x,y:e.y})}}
+  }
+  for(const b of s.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;for(const e of s.enemies){if(e.dead)continue;if(Math.hypot(b.x-e.x,b.y-e.y)<e.r+b.r){damage(e,b.damage);b.dead=true;break}}}
+  for(const b of s.hostile){b.x+=b.vx*dt;b.y+=b.vy*dt;if(Math.hypot(b.x-p.x,b.y-p.y)<b.r+12){b.dead=true;hurt(b.damage)}}
+  s.bullets=s.bullets.filter(b=>!b.dead&&b.y>-20&&b.x>-30&&b.x<W+30);
+  s.hostile=s.hostile.filter(b=>!b.dead&&b.x>-30&&b.x<W+30&&b.y>-40&&b.y<H+30);
+  s.enemies=s.enemies.filter(e=>!e.dead);
+  for(const d of s.drops){d.age+=dt;d.y+=88*dt;const dist=Math.hypot(d.x-p.x,d.y-p.y);if(dist<105&&dist>0){const force=(105-dist)*4;d.x+=(p.x-d.x)/dist*force*dt;d.y+=(p.y-d.y)/dist*force*dt}if(dist<25){collect(d);d.dead=true}}
+  s.drops=s.drops.filter(d=>!d.dead&&d.y<H+25);
+  if(s.phase==="lost")return;
+  if(!s.queue.length&&!s.enemies.length){s.score+=350+s.wave*100+p.hull*3;s.hostile=[];s.bullets=[];s.drops=[];p.hull=Math.min(100,p.hull+12);if(s.wave===waves.length){s.phase="won";emit("won")}else{s.phase="upgrade";s.choices=pickUpgrades();emit("clear",{wave:s.wave})}}
+ }
+ return {s,W,H,waves,types,upgrades,start,pause,bomb,selectUpgrade,tick,drain:()=>s.events.splice(0)}
+}
+function boot(doc,win){
+ "use strict";
+ const $=id=>doc.getElementById(id),canvas=$("field"),ctx=canvas.getContext("2d");
+ let game=createAssault(),last=0,acc=0,refresh=0,keys=new Set(),target=null,drag=null,fx=[],banner="",bannerLife=0,flash=0,muted=false,audio=null,best=0,lastTone=0,lastPhase="";
+ try{best=Number(win.localStorage.getItem("bw-orbital-assault-best"))||0;muted=win.localStorage.getItem("bw-orbital-assault-muted")==="1"}catch{}
+ function persist(){try{win.localStorage.setItem("bw-orbital-assault-best",String(best));win.localStorage.setItem("bw-orbital-assault-muted",muted?"1":"0")}catch{}}
+ function tone(f,d=.09,v=.025){if(muted)return;try{audio??=new (win.AudioContext||win.webkitAudioContext)();if(audio.state==="suspended")audio.resume().catch(()=>{});if(audio.currentTime-lastTone<.04)return;lastTone=audio.currentTime;const o=audio.createOscillator(),g=audio.createGain();o.type="triangle";o.frequency.setValueAtTime(f,audio.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(38,f*.57),audio.currentTime+d);g.gain.setValueAtTime(v,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch{}}
+ function tell(t,d=2.2){banner=t;bannerLife=d}
+ function clearInput(){keys.clear();target=null;drag=null}
+ function reset(){if(game.s.wave>0&&!["won","lost"].includes(game.s.phase)&&!win.confirm("Restart this campaign?"))return;game=createAssault();clearInput();fx=[];acc=0;lastPhase="";tell("READY FOR LAUNCH");sync()}
+ function start(){if(game.start()){tell("WAVE "+String(game.s.wave).padStart(2,"0")+" / "+game.waves[game.s.wave-1].name.toUpperCase(),2.8);tone(520,.22,.05);sync()}}
+ function pause(){game.pause();clearInput();sync()}
+ function nova(){if(game.bomb()){flash=.48;tone(105,.35,.075);sync()}}
+ function sound(){muted=!muted;persist();if(!muted)tone(440,.13);sync()}
+ function choose(key){if(game.selectUpgrade(key)){lastPhase="";tell("UPGRADE INSTALLED");tone(660,.17);sync()}}
+ function action(){if(game.s.paused)pause();else if(game.s.phase==="ready")start();else if(["won","lost"].includes(game.s.phase))reset()}
+ function sync(){const s=game.s,p=s.player,w=game.waves[Math.min(s.wave? s.wave-1:0,game.waves.length-1)];
+  if(s.score>best){best=Math.floor(s.score);persist()}
+  $("score").textContent=Math.floor(s.score).toLocaleString();$("best").textContent=best.toLocaleString();$("wave").textContent=String(s.wave).padStart(2,"0")+" / "+game.waves.length;$("hull").textContent=p.hull+"%";$("hullbar").style.width=p.hull+"%";$("hullbar").style.background=p.hull<30?"#ff6988":"#6ce9ba";
+  $("bombs").textContent=p.bombs+" / 5";$("shields").textContent=p.shield+" / 3";$("kills").textContent=s.kills;$("combo").textContent="×"+Math.max(1,s.combo);
+  $("gun").textContent=(1+2*p.spread)+" projectile"+(p.spread?"s":"");$("damage").textContent="+"+(p.power*28)+"% damage";$("rate").textContent=(1/Math.max(.085,.205*Math.pow(.84,p.cycle))).toFixed(1)+" volleys/s";
+  $("mission").textContent=s.phase==="ready"?game.waves[Math.min(s.wave,8)].name:w.name;
+  $("progress").style.width=(s.phase==="won"||s.phase==="upgrade"?100:s.phase==="ready"?0:s.total?Math.max(0,(s.spawned-s.enemies.length)/s.total*100):0)+"%";
+  $("status").textContent=s.paused?"PAUSED":s.phase==="ready"?"READY FOR LAUNCH":s.phase==="play"?"COMBAT ACTIVE":s.phase==="upgrade"?"SECTOR CLEARED":s.phase==="won"?"VICTORY":"SHIP LOST";
+  $("pause").disabled=!["ready","play"].includes(s.phase);$("pause").textContent=s.paused?"Resume":"Pause";$("sound").textContent=muted?"Sound off":"Sound on";$("nova").disabled=s.phase!=="play"||s.paused||p.bombs===0;
+  $("start").disabled=s.phase!=="ready"||s.paused;$("start").textContent=s.phase==="ready"?"▶ Start wave "+(s.wave+1):s.phase==="play"?"Wave "+s.wave+" active":"Campaign status";
+  const boss=s.enemies.find(e=>e.kind==="boss"&&!e.dead);$("bossBox").hidden=!boss;if(boss){$("bossName").textContent=w.name.toUpperCase();$("bossbar").style.width=Math.max(0,boss.hp/boss.maxHp*100)+"%"}
+  const overlay=s.paused||s.phase==="upgrade"||["lost","won"].includes(s.phase);
+  $("overlay").hidden=!overlay;$("upgradeCards").hidden=s.phase!=="upgrade"||s.paused;$("overlayAction").hidden=s.phase==="upgrade"&&!s.paused;
+  if(overlay){$("overlayTitle").textContent=s.paused?"TACTICAL PAUSE":s.phase==="upgrade"?"SELECT UPGRADE":s.phase==="won"?"GALAXY SECURED":"SIGNAL LOST";
+   $("overlayText").textContent=s.paused?"Combat is frozen.":s.phase==="upgrade"?"Wave "+s.wave+" cleared. Install one upgrade before the next assault.":s.kills+" eliminations · "+Math.floor(s.score).toLocaleString()+" points · best combo ×"+s.maxCombo;
+   $("overlayAction").textContent=s.paused?"Resume":"New campaign"}
+  if(s.phase==="upgrade"&&lastPhase!=="upgrade"){const holder=$("upgradeCards");holder.replaceChildren();for(const [i,key] of s.choices.entries()){const u=game.upgrades.find(x=>x.key===key),b=doc.createElement("button");b.type="button";b.className="upgrade";b.style.setProperty("--u",u.color);b.innerHTML='<span class="upgrade-symbol">'+u.symbol+'</span><span><strong>'+u.name+'</strong><small>'+u.desc+'</small></span><kbd>'+(i+1)+'</kbd>';b.onclick=()=>choose(key);holder.append(b)}}
+  lastPhase=s.phase
+ }
+ function events(){for(const e of game.drain()){
+  if(e.type==="kill"||e.type==="collision"){const col=e.color||"#ffb78d";for(let i=0;i<(e.boss?55:9);i++){const a=Math.random()*6.28,v=35+Math.random()*(e.boss?240:115);fx.push({x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.25+Math.random()*.55,color:col})}tone(e.boss?120:320,.075,.025)}
+  else if(e.type==="hurt"){flash=.27;tell("HULL DAMAGE",1);tone(90,.22,.05)}
+  else if(e.type==="shield"){tell("SHIELD ABSORBED HIT",1.3);tone(280,.13)}
+  else if(e.type==="drop"){tell(e.kind==="repair"?"+18 HULL":e.kind==="shield"?"+1 SHIELD":"+1 NOVA",1.4);tone(710,.14)}
+  else if(e.type==="boss"){tell("WARNING // CAPITAL SHIP",3);tone(150,.3,.06)}
+  else if(e.type==="bossDown"){tell("CAPITAL SHIP DESTROYED",2.4);flash=.4;tone(760,.3,.055)}
+  else if(e.type==="bomb"){flash=.48}
+  else if(e.type==="clear"||e.type==="won"||e.type==="lost"){clearInput();sync();tone(e.type==="lost"?95:690,.3,.05)}
+ }if(fx.length>650)fx.splice(0,fx.length-650)}
+ const W=game.W,H=game.H;
+ function hash(n){let a=Math.sin(n*127.1+311.7)*43758.5453;return a-Math.floor(a)}
+ function poly(points,fill,stroke,width=1){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+ function circle(x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+ const bg=doc.createElement("canvas");bg.width=W;bg.height=H;const bctx=bg.getContext("2d");
+ {const gr=bctx.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#101a37");gr.addColorStop(.47,"#0a1429");gr.addColorStop(1,"#16152d");bctx.fillStyle=gr;bctx.fillRect(0,0,W,H);
+ for(const [x,y,r,c] of [[120,170,290,"#284f7955"],[680,430,330,"#62366d44"],[440,310,210,"#1a8b8b22"]]){const g=bctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"#00000000");bctx.fillStyle=g;bctx.fillRect(0,0,W,H)}
+ const pg=bctx.createRadialGradient(625,88,15,670,120,105);pg.addColorStop(0,"#566f8b");pg.addColorStop(.67,"#263854");pg.addColorStop(1,"#131e3a");bctx.fillStyle=pg;bctx.beginPath();bctx.arc(670,120,92,0,6.283);bctx.fill();bctx.strokeStyle="#b9c9ed20";bctx.lineWidth=2;bctx.stroke();
+ bctx.save();bctx.translate(670,120);bctx.rotate(-.27);bctx.strokeStyle="#7b94b743";bctx.lineWidth=7;bctx.beginPath();bctx.ellipse(0,0,139,27,0,0,Math.PI*2);bctx.stroke();bctx.restore()}
+ function ship(x,y,r,kind,color,player=false){ctx.save();ctx.translate(x,y);
+  if(player){ctx.shadowColor="#66f3ea";ctx.shadowBlur=14;const f=10+hash(Math.floor(game.s.clock*42))*12;poly([[-8,10],[0,20+f],[8,10]],"#50d9ff");poly([[-3,12],[0,17+f*.6],[3,12]],"#eaffff");ctx.shadowBlur=0;poly([[0,-r*1.55],[-r*.49,-r*.23],[-r*1.25,r*.87],[-r*.52,r*.61],[0,r*.98],[r*.52,r*.61],[r*1.25,r*.87],[r*.49,-r*.23]],"#235b76","#67f1e0",1.8);poly([[0,-r*.96],[-r*.25,r*.21],[0,r*.55],[r*.25,r*.21]],"#c0f9f5");poly([[-r*.94,r*.65],[-r*.59,r*.13],[-r*.46,r*.65]],"#6be3f1");poly([[r*.94,r*.65],[r*.59,r*.13],[r*.46,r*.65]],"#6be3f1")}
+  else if(kind==="boss"){ctx.shadowColor=color;ctx.shadowBlur=13;poly([[0,r*.96],[-r*.35,r*.45],[-r*1.26,r*.57],[-r*1.05,-r*.48],[-r*.46,-r*.68],[0,-r],[r*.46,-r*.68],[r*1.05,-r*.48],[r*1.26,r*.57],[r*.35,r*.45]],"#442d4b",color,2.4);ctx.shadowBlur=0;poly([[-r*.83,-r*.17],[-r*.52,r*.31],[-r*.32,-r*.35]],"#bc739c");poly([[r*.83,-r*.17],[r*.52,r*.31],[r*.32,-r*.35]],"#bc739c");circle(0,0,r*.25,"#160d28",color,2);circle(0,0,r*.13,"#ffb0ca");for(const side of [-1,1]){circle(side*r*.87,r*.4,r*.10,color);circle(side*r*.87,-r*.25,r*.08,"#eab8ff")}}
+  else {const fill=kind==="heavy"?"#4a406e":kind==="fighter"?"#614553":"#205557";poly([[0,r],[-r*.4,r*.3],[-r,-r*.47],[-r*.42,-r*.7],[0,-r*.38],[r*.42,-r*.7],[r,-r*.47],[r*.4,r*.3]],fill,color,1.6);if(kind==="heavy"){poly([[-r*.78,-r*.24],[-r*.62,r*.42],[-r*.34,r*.15],[-r*.35,-r*.4]],"#a59cd5");poly([[r*.78,-r*.24],[r*.62,r*.42],[r*.34,r*.15],[r*.35,-r*.4]],"#a59cd5")}circle(0,0,r*.24,color)}
+  ctx.restore()
+ }
+ function draw(){const s=game.s,p=s.player;ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.drawImage(bg,0,0);
+  for(let i=0;i<170;i++){const z=.35+hash(i+921)*1.8,x=hash(i+371)*W,y=(hash(i+521)*H+s.clock*(14+z*28))%H;ctx.fillStyle=i%8?"#c3d6fa65":"#80f3efb0";ctx.fillRect(x,y,z,Math.max(1,z*1.6))}
+  ctx.strokeStyle="#7391bb24";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(20,H);ctx.moveTo(W-20,0);ctx.lineTo(W-20,H);ctx.stroke();
+  for(const b of s.bullets){ctx.shadowColor="#7bf9ef";ctx.shadowBlur=8;ctx.strokeStyle="#b0fff7";ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(b.x,b.y+11);ctx.lineTo(b.x+b.vx*.012,b.y-8);ctx.stroke();ctx.shadowBlur=0}
+  for(const b of s.hostile){ctx.shadowColor=b.color;ctx.shadowBlur=9;circle(b.x,b.y,b.r,b.color);ctx.shadowBlur=0;circle(b.x,b.y,b.r*.42,"#fff0ee")}
+  for(const e of s.enemies){ship(e.x,e.y,e.r,e.kind,game.types[e.kind].color);if(e.kind!=="boss"&&e.hp<e.maxHp){ctx.fillStyle="#091125";ctx.fillRect(e.x-e.r,e.y-e.r-8,e.r*2,3);ctx.fillStyle=game.types[e.kind].color;ctx.fillRect(e.x-e.r,e.y-e.r-8,e.r*2*Math.max(0,e.hp/e.maxHp),3)}}
+  for(const d of s.drops){const c=d.kind==="repair"?"#86f2a9":d.kind==="shield"?"#9ebdff":"#ff9bdf";ctx.shadowColor=c;ctx.shadowBlur=12;circle(d.x,d.y,14,"#192840",c,2);ctx.shadowBlur=0;ctx.font="800 14px system-ui";ctx.fillStyle=c;ctx.textAlign="center";ctx.fillText(d.kind==="repair"?"+":d.kind==="shield"?"S":"N",d.x,d.y+5);ctx.textAlign="left"}
+  if(s.phase!=="lost"){if(!p.inv||Math.floor(p.inv*14)%2===0)ship(p.x,p.y,19,"player","#67f1e0",true);if(p.shield>0){circle(p.x,p.y,29,null,"#8cb9ff80",1.5);if(p.shield>1)circle(p.x,p.y,32,null,"#8cb9ff44",1)}}
+  for(const f of fx){ctx.globalAlpha=Math.min(1,f.life*2);circle(f.x,f.y,2.6,f.color)}ctx.globalAlpha=1;
+  if(flash>0){ctx.fillStyle="rgba(175,213,255,"+flash*.40+")";ctx.fillRect(0,0,W,H)}
+  if(s.phase==="ready"&&!s.paused){ctx.textAlign="center";ctx.font="700 18px system-ui";ctx.fillStyle="#dbf2ff";ctx.fillText("READY FOR LAUNCH",W/2,H*.43);ctx.font="13px system-ui";ctx.fillStyle="#a5bdd6";ctx.fillText("Press Enter or Start wave  •  Weapons fire automatically",W/2,H*.43+26);ctx.textAlign="left"}
+  if(bannerLife>0&&!s.paused&&s.phase==="play"){ctx.save();ctx.globalAlpha=Math.min(1,bannerLife*2);ctx.font="800 18px system-ui";ctx.textAlign="center";ctx.fillStyle="#d7faff";ctx.shadowColor="#0b1630";ctx.shadowBlur=14;ctx.fillText(banner,W/2,55);ctx.restore()}
+ }
+ function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,win.devicePixelRatio||1);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));draw()}
+ function frame(now){const dt=last?Math.min(.08,(now-last)/1000):0;last=now;if(!game.s.paused){let dx=Number(keys.has("ArrowRight")||keys.has("KeyD"))-Number(keys.has("ArrowLeft")||keys.has("KeyA")),dy=Number(keys.has("ArrowDown")||keys.has("KeyS"))-Number(keys.has("ArrowUp")||keys.has("KeyW"));if(dx||dy)target=null;
+  acc+=dt;while(acc>=1/120){game.tick(1/120,target?{targetX:target.x,targetY:target.y}:{dx,dy});acc-=1/120}events();
+  for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.life-=dt}fx=fx.filter(f=>f.life>0);bannerLife=Math.max(0,bannerLife-dt);flash=Math.max(0,flash-dt)}
+  refresh+=dt;if(refresh>.1){refresh=0;sync()}draw();win.requestAnimationFrame(frame)}
+ function aim(e){const r=canvas.getBoundingClientRect();target={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+ canvas.addEventListener("pointerdown",e=>{if(e.button!==0||game.s.paused||!["ready","play"].includes(game.s.phase))return;e.preventDefault();drag=e.pointerId;canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});aim(e)});
+ canvas.addEventListener("pointermove",e=>{if(drag===e.pointerId)aim(e)});for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,e=>{if(drag===e.pointerId){drag=null;target=null}});
+ doc.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const c=e.code;if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","KeyW","KeyA","KeyS","KeyD"].includes(c)){e.preventDefault();keys.add(c);return}if(e.repeat)return;
+  if(c==="Space"&&e.target.tagName!=="BUTTON"){e.preventDefault();nova()}else if(c==="Enter"&&e.target.tagName!=="BUTTON"){e.preventDefault();action()}else if(c==="Escape"||c==="KeyP"){e.preventDefault();pause()}else if(c==="KeyM")sound();else if(c==="KeyR")reset();else if(/^Digit[123]$/.test(c)&&game.s.phase==="upgrade"){const key=game.s.choices[Number(c.slice(-1))-1];if(key)choose(key)}});
+ doc.addEventListener("keyup",e=>keys.delete(e.code));win.addEventListener("blur",()=>{clearInput();if(game.s.phase==="play"&&!game.s.paused)pause()});
+ doc.addEventListener("visibilitychange",()=>{if(doc.hidden&&game.s.phase==="play"&&!game.s.paused)pause()});
+ $("start").onclick=start;$("pause").onclick=pause;$("sound").onclick=sound;$("restart").onclick=reset;$("nova").onclick=nova;$("overlayAction").onclick=action;$("fullscreen").onclick=async()=>{try{if(doc.fullscreenElement)await doc.exitFullscreen();else await doc.documentElement.requestFullscreen()}catch{}};
+ win.addEventListener("resize",resize);if(win.ResizeObserver)new win.ResizeObserver(resize).observe(canvas);sync();resize();win.requestAnimationFrame(frame);
+ return {get game(){return game}}
+}
+boot(document,window);
+</script></body></html>
